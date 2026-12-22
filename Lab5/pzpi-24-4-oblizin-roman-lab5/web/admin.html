@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Адміністрування · PetFeeder</title>
+  <link rel="icon" href="/static/icon.ico">
+  <link rel="stylesheet" href="/static/style.css?v=7">
+  <script src="/static/app.js?v=7" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">Програмна система для автоматичного годування тварин</p>
+        <h1>PetFeeder</h1>
+      </div>
+      <span id="status" role="status">Підключення до сервера</span>
+    </div>
+    <nav class="wrap" aria-label="Основна навігація">
+        <a href="/">Головна</a>
+        <a href="/static/pets.html">Тварини</a>
+        <a href="/static/feeders.html">Годівниці</a>
+        <a href="/static/plans.html">Плани</a>
+        <a href="/static/commands.html">Видача</a>
+        <a href="/static/history.html">Журнал</a>
+        <a href="/static/admin.html">Адміністрування</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="card admin">
+      <h2>Адміністрування</h2>
+      <label>Ключ адміністратора <input id="admin-key" type="password" placeholder="Введіть ключ адміністратора"></label>
+      <div class="actions">
+        <button id="refresh-admin" type="button">Оновити стан</button>
+        <button id="export-admin" class="secondary" type="button">Експорт JSON</button>
+        <button id="backup-admin" class="secondary" type="button">Резервна копія SQL</button>
+      </div>
+      <form id="admin-feeder-form" class="grid-form">
+        <label>ID годівниці <input id="admin-feeder-id" type="number" min="1" placeholder="Наприклад, 1" required></label>
+        <label>Стан <select id="admin-feeder-status"><option value="online">online</option><option value="offline">offline</option><option value="error">error</option></select></label>
+        <button>Змінити стан</button>
+      </form>
+      <form id="tolerance-form" class="grid-form">
+        <label>Допуск маси, г <input id="tolerance" type="number" min="0" step="0.1" placeholder="Наприклад, 3" required></label>
+        <button>Зберегти допуск</button>
+      </form>
+      <div id="admin-stats" class="list"><p class="hint">Уведіть ключ і натисніть «Оновити стан»</p></div>
+      <div id="admin-users" class="list"><p class="hint">Список користувачів з’явиться після оновлення</p></div>
+      <div id="admin-events" class="list"><p class="hint">Журнал подій з’явиться після оновлення</p></div>
+    </section>
+  </main>
+  <div id="message" role="alert" hidden></div>
+</body>
+</html>
+
+
+
+
+
+

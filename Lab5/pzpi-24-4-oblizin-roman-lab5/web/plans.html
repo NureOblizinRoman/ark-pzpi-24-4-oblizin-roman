@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Плани годування · PetFeeder</title>
+  <link rel="icon" href="/static/icon.ico">
+  <link rel="stylesheet" href="/static/style.css?v=7">
+  <script src="/static/app.js?v=7" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">Програмна система для автоматичного годування тварин</p>
+        <h1>PetFeeder</h1>
+      </div>
+      <span id="status" role="status">Підключення до сервера</span>
+    </div>
+    <nav class="wrap" aria-label="Основна навігація">
+        <a href="/">Головна</a>
+        <a href="/static/pets.html">Тварини</a>
+        <a href="/static/feeders.html">Годівниці</a>
+        <a href="/static/plans.html">Плани</a>
+        <a href="/static/commands.html">Видача</a>
+        <a href="/static/history.html">Журнал</a>
+        <a href="/static/admin.html">Адміністрування</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="card">
+      <h2>План годування</h2>
+      <form id="plan-form" class="grid-form">
+        <label>Годівниця <select id="plan-feeder" required><option value="" disabled selected>Спочатку додайте годівницю</option></select></label>
+        <label>Час <input id="plan-time" type="time" title="Оберіть час годування" required></label>
+        <label>Порція, г <input id="plan-grams" type="number" min="1" step="0.1" placeholder="Наприклад, 20" required></label>
+        <label>Версія плану <select id="plan-existing"><option value="">Новий план</option></select></label>
+        <label class="check"><input id="plan-enabled" type="checkbox" checked> Активний</label>
+        <button disabled>Зберегти план</button>
+      </form>
+      <div id="plans" class="list"><p class="hint">Увійдіть, щоб переглянути плани</p></div>
+    </section>
+  </main>
+  <div id="message" role="alert" hidden></div>
+</body>
+</html>
+
+
+
+
+
+

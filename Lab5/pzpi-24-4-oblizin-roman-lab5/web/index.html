@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доступ до PetFeeder · PetFeeder</title>
+  <link rel="icon" href="/static/icon.ico">
+  <link rel="stylesheet" href="/static/style.css?v=7">
+  <script src="/static/app.js?v=7" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">Програмна система для автоматичного годування тварин</p>
+        <h1>PetFeeder</h1>
+      </div>
+      <span id="status" role="status">Підключення до сервера</span>
+    </div>
+    <nav class="wrap" aria-label="Основна навігація">
+        <a href="/">Головна</a>
+        <a href="/static/pets.html">Тварини</a>
+        <a href="/static/feeders.html">Годівниці</a>
+        <a href="/static/plans.html">Плани</a>
+        <a href="/static/commands.html">Видача</a>
+        <a href="/static/history.html">Журнал</a>
+        <a href="/static/admin.html">Адміністрування</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="card intro">
+      <h2>Годування під контролем</h2>
+      <p>Створіть годівницю, налаштуйте розклад і переглядайте фактичний результат кожної видачі.</p>
+      <div class="quick-links">
+        <a href="/static/pets.html">1. Тварини</a>
+        <a href="/static/feeders.html">2. Годівниці</a>
+        <a href="/static/plans.html">3. План годування</a>
+        <a href="/static/commands.html">4. Видача та результат</a>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Доступ власника</h2>
+      <div class="columns">
+        <form id="register-form">
+          <label>Ім’я <input id="register-name" placeholder="Наприклад, Роман" required></label>
+          <label>Електронна пошта <input id="register-email" type="email" placeholder="name@example.com" required></label>
+          <button>Створити обліковий запис</button>
+        </form>
+        <form id="key-form">
+          <label>Ключ власника <input id="owner-key" type="password" placeholder="Вставте ключ після реєстрації" required></label>
+          <button>Зберегти ключ</button>
+          <p class="hint">Ключ показується лише після реєстрації</p>
+        </form>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Мої годівниці</h2>
+      <p id="home-summary" class="hint">Зареєструйтесь або введіть ключ власника, щоб побачити свої годівниці</p>
+      <div id="home-feeders" class="tile-grid"><p class="hint">Увійдіть, щоб переглянути список годівниць</p></div>
+    </section>
+  </main>
+  <div id="message" role="alert" hidden></div>
+</body>
+</html>
+
+
+
+
+
+

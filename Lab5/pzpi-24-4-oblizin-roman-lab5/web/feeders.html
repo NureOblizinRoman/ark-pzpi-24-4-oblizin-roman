@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Годівниці · PetFeeder</title>
+  <link rel="icon" href="/static/icon.ico">
+  <link rel="stylesheet" href="/static/style.css?v=7">
+  <script src="/static/app.js?v=7" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">Програмна система для автоматичного годування тварин</p>
+        <h1>PetFeeder</h1>
+      </div>
+      <span id="status" role="status">Підключення до сервера</span>
+    </div>
+    <nav class="wrap" aria-label="Основна навігація">
+        <a href="/">Головна</a>
+        <a href="/static/pets.html">Тварини</a>
+        <a href="/static/feeders.html">Годівниці</a>
+        <a href="/static/plans.html">Плани</a>
+        <a href="/static/commands.html">Видача</a>
+        <a href="/static/history.html">Журнал</a>
+        <a href="/static/admin.html">Адміністрування</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="split-page">
+      <section class="card">
+        <h2>Мої годівниці</h2>
+        <div id="feeders" class="tile-grid"><p class="hint">Увійдіть на головній сторінці, щоб побачити свої годівниці</p></div>
+      </section>
+      <section class="card">
+        <h2>Додати годівницю</h2>
+        <form id="feeder-form">
+          <label>Тварина <select id="feeder-pet" required><option value="" disabled selected>Спочатку додайте тварину</option></select></label>
+          <label>Назва <input id="feeder-name" placeholder="Наприклад, Кухня" required></label>
+          <label>Серійний номер <input id="feeder-serial" placeholder="Наприклад, PF-001" required></label>
+          <label>Часовий пояс <input id="feeder-timezone" placeholder="Наприклад, Europe/Kyiv" value="Europe/Kyiv" required></label>
+          <label>Добовий ліміт, г <input id="feeder-limit" type="number" min="1" step="0.1" placeholder="Наприклад, 90" value="90" required></label>
+          <button disabled>Додати</button>
+        </form>
+        <div id="pairing" class="pairing" hidden>
+          <h3>Дані для прив’язування</h3>
+          <img id="pairing-qr" alt="QR-код годівниці">
+          <p id="device-key" class="mono"></p>
+          <p class="hint">Збережіть ключ пристрою зараз. Повторно він не показується</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="message" role="alert" hidden></div>
+</body>
+</html>
+
+
+
+
+
+

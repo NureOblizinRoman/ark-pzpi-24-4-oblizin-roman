@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Події та обслуговування · PetFeeder</title>
+  <link rel="icon" href="/static/icon.ico">
+  <link rel="stylesheet" href="/static/style.css?v=7">
+  <script src="/static/app.js?v=7" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">Програмна система для автоматичного годування тварин</p>
+        <h1>PetFeeder</h1>
+      </div>
+      <span id="status" role="status">Підключення до сервера</span>
+    </div>
+    <nav class="wrap" aria-label="Основна навігація">
+        <a href="/">Головна</a>
+        <a href="/static/pets.html">Тварини</a>
+        <a href="/static/feeders.html">Годівниці</a>
+        <a href="/static/plans.html">Плани</a>
+        <a href="/static/commands.html">Видача</a>
+        <a href="/static/history.html">Журнал</a>
+        <a href="/static/admin.html">Адміністрування</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="card">
+      <h2>Події та обслуговування</h2>
+      <label>Годівниця <select id="history-feeder"><option value="" disabled selected>Спочатку додайте годівницю</option></select></label>
+      <div class="columns">
+        <div><h3>Події</h3><div id="events" class="list"><p class="hint">Виберіть годівницю, щоб переглянути події</p></div></div>
+        <div><h3>Журнал обслуговування</h3><div id="maintenance" class="list"><p class="hint">Виберіть годівницю, щоб переглянути записи</p></div></div>
+      </div>
+      <form id="maintenance-form" class="grid-form">
+        <label>Дія <select id="maintenance-action"><option value="refill">Поповнення</option><option value="tare">Тарування</option><option value="stop">Зупинка</option><option value="inspection">Огляд</option></select></label>
+        <label>Примітка <input id="maintenance-note" maxlength="500" placeholder="Наприклад, бункер поповнено"></label>
+        <label>Фото поповнення <input id="maintenance-photo" type="file" accept="image/jpeg,image/png" title="JPEG або PNG, до 1 МБ"></label>
+        <button disabled>Додати запис</button>
+      </form>
+    </section>
+  </main>
+  <div id="message" role="alert" hidden></div>
+</body>
+</html>
+
+
+
+
+
+

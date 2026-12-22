@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Годівниця · PetFeeder</title>
+  <link rel="icon" href="/static/icon.ico">
+  <link rel="stylesheet" href="/static/style.css?v=7">
+  <script src="/static/app.js?v=7" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">Програмна система для автоматичного годування тварин</p>
+        <h1>PetFeeder</h1>
+      </div>
+      <span id="status" role="status">Підключення до сервера</span>
+    </div>
+    <nav class="wrap" aria-label="Основна навігація">
+      <a href="/">Головна</a>
+      <a href="/static/pets.html">Тварини</a>
+      <a href="/static/feeders.html" aria-current="page">Годівниці</a>
+      <a href="/static/plans.html">Плани</a>
+      <a href="/static/commands.html">Видача</a>
+      <a href="/static/history.html">Журнал</a>
+      <a href="/static/admin.html">Адміністрування</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <a class="back-link" href="/static/feeders.html">← Усі годівниці</a>
+    <section class="card">
+      <div id="feeder-detail"><p class="hint">Увійдіть на головній сторінці, щоб переглянути годівницю</p></div>
+    </section>
+    <div class="columns">
+      <section class="card">
+        <h2>Плани годування</h2>
+        <div id="feeder-plans" class="list"><p class="hint">Увійдіть, щоб переглянути плани</p></div>
+      </section>
+      <section class="card">
+        <h2>Останні видачі</h2>
+        <div id="feeder-commands" class="list"><p class="hint">Увійдіть, щоб переглянути видачі</p></div>
+      </section>
+    </div>
+    <div class="columns">
+      <section class="card">
+        <h2>Події</h2>
+        <div id="feeder-events" class="list"><p class="hint">Увійдіть, щоб переглянути події</p></div>
+      </section>
+      <section class="card">
+        <h2>Обслуговування</h2>
+        <div id="feeder-maintenance" class="list"><p class="hint">Увійдіть, щоб переглянути обслуговування</p></div>
+      </section>
+    </div>
+  </main>
+  <div id="message" role="alert" hidden></div>
+</body>
+</html>
+
+
+
+
+

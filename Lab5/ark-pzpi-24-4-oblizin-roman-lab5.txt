@@ -1,0 +1,184 @@
+﻿Міністерство освіти і науки України
+Харківський національний університет радіоелектроніки
+     
+     
+Кафедра “Програмна інженерія”
+     
+     
+     
+     
+     
+ЗВІТ
+до лабораторної роботи № 5
+з дисципліни «Аналіз та рефакторинг коду програмного забезпечення»
+     на тему: «Розгортання програмної системи та демонстрація її роботи»
+     
+     
+     
+Виконав:								Перевірив:
+ст. гр. ПЗПІ-24-4							ст. викладач кафедри ПІ
+Облізін Роман Германович					Дашенков Д. С.
+
+
+
+
+
+
+
+Харків 2026
+МЕТА РОБОТИ
+
+     Розгорнути проєкт «Програмна система для автоматичного годування тварин PetFeeder», налаштувати взаємодію серверної частини, вебклієнта, мобільного та IoT-клієнтів. Перевірити основні функції системи, збереження даних і сценарії адміністрування.
+ВСТУП
+
+     PetFeeder об’єднує облік тварин і годівниць, плани годування, контроль фактичної видачі та журнал подій. Сервер FastAPI надає спільне API для вебінтерфейсу, Android-застосунку й IoT-клієнта. Результати зберігаються у SQLite.
+1 АРХІТЕКТУРА ПРОГРАМНОЇ СИСТЕМИ
+     1.1 Компоненти та обмін даними
+
+     Вебклієнт побудовано на HTML, CSS і JavaScript. Він дає змогу власнику створювати тварин, годівниці й плани, переглядати команди, покази та події. Адміністратор працює через окремий розділ цього інтерфейсу. Android-застосунок прив’язує годівницю за QR-кодом, надсилає ручні команди, додає фото поповнення та передає настройки тарування через BLE.
+     ESP32 отримує плани й команди через HTTP/JSON, вимірює масу до та після видачі і передає результат на сервер. Сервер застосовує бізнес-правила, зберігає дані та звертається до Gemini API для текстового пояснення результату. Зв’язки компонентів показано на рисунку 1.
+
+
+Рисунок 1 – Взаємодія компонентів PetFeeder
+
+     Ключ власника, ключ пристрою та ключ адміністратора розділяють доступ до маршрутів API. Ключ Gemini зберігається лише в середовищі сервера.
+     1.2 Модель даних
+
+     Дані організовано навколо годівниці. До неї належать плани, команди видачі, події та записи обслуговування. Покази пов’язані з конкретною командою. Такий зв’язок дає змогу порівнювати заплановану й фактичну масу та відновлювати історію операцій.
+
+
+Рисунок 2 – Основні сутності бази даних
+
+     Для кожної команди зберігається унікальний ідентифікатор операції. Він потрібен для захисту від повторної видачі під час повторних запитів пристрою.
+2 РОЗГОРТАННЯ ТА НАЛАШТУВАННЯ
+     2.1 Сервер і база даних
+
+     Контейнер збирається з Dockerfile. Docker Compose запускає FastAPI на порту 8000, задає адресу SQLite, передає ключ адміністратора та, за наявності, ключ Gemini. Окремий том petfeeder_data зберігає базу між перезапусками контейнера. Маршрут /health використовується для перевірки стану сервера.
+     Конфігурація сервісу у Docker Compose:
+01    services:
+02      petfeeder:
+03        build: .
+04        ports:
+05          - "8000:8000"
+06        environment:
+07          PETFEEDER_DB_URL: sqlite:////data/petfeeder.db
+08          PETFEEDER_ADMIN_KEY: ${PETFEEDER_ADMIN_KEY:?Set PETFEEDER_ADMIN_KEY in .env}
+09          GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+10          PETFEEDER_GEMINI_MODEL: ${PETFEEDER_GEMINI_MODEL:-gemini-3.8-flash}
+11        volumes:
+12          - petfeeder_data:/data
+13        healthcheck:
+14          test: ["CMD", "python", "-c", "import urllib.request; 
+      urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+15          interval: 30s
+16          timeout: 5s
+17          retries: 3
+18    
+19    volumes:
+20      petfeeder_data:
+
+     Для локального запуску без контейнера встановлюються залежності з server/requirements.txt, задається PETFEEDER_ADMIN_KEY і запускається uvicorn. Вебінтерфейс доступний за адресою кореневого маршруту, документація API – за /docs.
+
+     2.2 Мобільний та IoT-клієнти
+
+     Android-проєкт відкривається в Android Studio. Для емулятора адреса сервера має вигляд 10.0.2.2:8000. Прошивка ESP32 зберігає мережеві параметри, ключ пристрою, калібрування і період опитування в NVS. Початкове налаштування й тарування доступні через BLE.
+     Завантаження настройок IoT-клієнта з NVS:
+ 71     void loadSettings() {
+ 72         wifiName = preferences.getString("wifi", "");
+ 73         wifiPassword = preferences.getString("password", "");
+ 74         serverUrl = preferences.getString("server", "");
+ 75         deviceKey = preferences.getString("device_key", "");
+ 76         feederId = preferences.getInt("feeder_id", 0);
+ 77         tareOffset = preferences.getFloat("tare", 0.0f);
+ 78         countsPerGram = preferences.getFloat("scale", 0.0f);
+ 79         pollIntervalMs = preferences.getUInt("poll_ms", 5000);
+ 80     }
+
+     За відсутності підключеного обладнання для перевірки обміну із сервером використовується програмний симулятор IoT-клієнта. Він отримує команду, моделює зміну маси й передає покази через ті самі маршрути API.
+3 ФУНКЦІЇ ТА РЕЗУЛЬТАТИ ПЕРЕВІРКИ
+     3.1 Бізнес-логіка та дії власника
+
+     Власник реєструє обліковий запис, додає тварину й годівницю, створює план і ручну команду. Перед прийняттям команди сервер перевіряє стан годівниці, чинність версії плану та добовий ліміт. Після отримання показів обчислюється фактична маса, а результат порівнюється з допустимим відхиленням.
+     Перевірка команди й добового ліміту:
+54    def validate_command(
+55        db: Session,
+56        data: schemas.CommandCreate,
+57        feeder: models.Feeder,
+58        now: datetime,
+59    ):
+60        if feeder.status != "online":
+61            raise HTTPException(409, "Feeder is not online")
+62        if data.source == "schedule":
+63            if data.plan_id is None or data.plan_version is None:
+64                raise HTTPException(
+65                    422, "Scheduled command needs a plan and version"
+66                )
+67            plan = db.get(models.FeedingPlan, data.plan_id)
+68            if plan is None or plan.feeder_id != feeder.id:
+69                raise HTTPException(422, "Plan does not belong to this feeder")
+70            if not plan.enabled:
+71                raise HTTPException(409, "Plan is disabled")
+72            if plan.version != data.plan_version:
+73                raise HTTPException(409, "Plan version is outdated")
+74            if not isclose(
+75                data.requested_grams, plan.portion_grams, abs_tol=0.001
+76            ):
+77                raise HTTPException(422, "Requested mass differs from the plan")
+78        elif data.plan_id is not None or data.plan_version is not None:
+79            raise HTTPException(422, "Manual command must not reference a plan")
+80        if (
+81            daily_used(db, feeder, now) + data.requested_grams
+82            > feeder.daily_limit_grams + 0.001
+83        ):
+84            raise HTTPException(409, "Daily limit would be exceeded")
+
+
+     Інтеграційна перевірка на охопила реєстрацію, створення годівниці, плану та команди, передавання показів до і після видачі, фото поповнення й отримання підсумку. Повторний ідентифікатор операції було відхилено.
+     3.2 Адміністрування та збереження результатів
+
+     Адміністратор переглядає користувачів і стан системи, змінює доступ користувача, стан годівниці та допуск маси. Також доступні журнал подій, експорт JSON і резервна копія SQL. Ці маршрути вимагають окремого ключа адміністратора.
+     Зміна доступу користувача адміністратором:
+644     @app.put("/admin/users/{user_id}/active", response_model=schemas.UserRead)
+645     def admin_user_active(
+646         user_id: int,
+647         data: schemas.UserActive,
+648         _: None = Depends(require_admin),
+649         db: Session = Depends(get_db),
+650     ):
+651         user = find_or_404(db, models.User, user_id)
+652         user.active = data.active
+653         return save(db, user)
+
+     Перевірка адміністративних маршрутів підтвердила отримання статистики, експорту та резервної копії. Доступність вебресурсів і кореневого маршруту також перевірено через API застосунку.
+ВИСНОВКИ
+
+     У ході виконання лабораторної роботи було підготовлено розгортання системи PetFeeder, реалізовано спільне API, вебінтерфейс, Android-застосунок та IoT-клієнт. Налаштовано збереження SQLite і конфігурацію Docker Compose, побудовано діаграми компонентів і даних. Інтеграційна перевірка підтвердила основний сценарій роботи та адміністративні функції.
+ДОДАТОК А
+Відеодемонстрація роботи
+
+     Посилання на відео: https://youtu.be/LViZJQA8EIE.
+     Хронологічний опис:
+     00:00 – вступ та архітектура програмної системи.
+     01:08 – модель даних та основні сутності системи.
+     01:36 – розгортання сервера та налаштування бази даних.
+     01:56 – налаштування Android- та IoT-клієнтів.
+     02:26 – бізнес-логіка власника та перевірка команд.
+     03:02 – функції адміністрування та збереження результатів.
+     03:16 – створення власника, тварини та годівниці у вебінтерфейсі.
+     05:03 – налаштування годівниці, створення плану та ручної команди.
+     06:12 – налаштування IoT-симулятора та виконання видачі корму.
+     07:00 – перевірка результатів видачі та ведення журналу подій.
+     08:07 – демонстрація Android-застосунку та його функцій.
+     09:39 – демонстрація адміністративних функцій, експорту та резервного копіювання.
+     10:16 – висновки.
+ДОДАТОК Б
+Посилання на програмний код
+
+     Файли проєкту доступні за адресами:
+     Сервер: https://github.com/NureOblizinRoman/ark-pzpi-24-4-oblizin-roman/blob/main/Lab5/pzpi-24-4-oblizin-roman-lab5/server/main.py
+     Бізнес-логіка: https://github.com/NureOblizinRoman/ark-pzpi-24-4-oblizin-roman/blob/main/Lab5/pzpi-24-4-oblizin-roman-lab5/server/business.py
+     Вебклієнт: https://github.com/NureOblizinRoman/ark-pzpi-24-4-oblizin-roman/blob/main/Lab5/pzpi-24-4-oblizin-roman-lab5/web/index.html
+     Android-застосунок: https://github.com/NureOblizinRoman/ark-pzpi-24-4-oblizin-roman/blob/main/Lab5/pzpi-24-4-oblizin-roman-lab5/android/app/src/main/java/ua/nure/petfeeder/MainActivity.kt
+     Прошивка ESP32: https://github.com/NureOblizinRoman/ark-pzpi-24-4-oblizin-roman/blob/main/Lab5/pzpi-24-4-oblizin-roman-lab5/iot/PetFeederIoT/PetFeederIoT.ino
+     Симулятор: https://github.com/NureOblizinRoman/ark-pzpi-24-4-oblizin-roman/blob/main/Lab5/pzpi-24-4-oblizin-roman-lab5/iot/simulator.py
+     Конфігурація Docker Compose: https://github.com/NureOblizinRoman/ark-pzpi-24-4-oblizin-roman/blob/main/Lab5/pzpi-24-4-oblizin-roman-lab5/compose.yaml 

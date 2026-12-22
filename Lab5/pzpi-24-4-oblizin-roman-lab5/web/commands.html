@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Видача та результат · PetFeeder</title>
+  <link rel="icon" href="/static/icon.ico">
+  <link rel="stylesheet" href="/static/style.css?v=7">
+  <script src="/static/app.js?v=7" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">Програмна система для автоматичного годування тварин</p>
+        <h1>PetFeeder</h1>
+      </div>
+      <span id="status" role="status">Підключення до сервера</span>
+    </div>
+    <nav class="wrap" aria-label="Основна навігація">
+        <a href="/">Головна</a>
+        <a href="/static/pets.html">Тварини</a>
+        <a href="/static/feeders.html">Годівниці</a>
+        <a href="/static/plans.html">Плани</a>
+        <a href="/static/commands.html">Видача</a>
+        <a href="/static/history.html">Журнал</a>
+        <a href="/static/admin.html">Адміністрування</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="card">
+      <h2>Видача та результат</h2>
+      <form id="command-form" class="grid-form">
+        <label>Годівниця <select id="command-feeder" required><option value="" disabled selected>Спочатку додайте годівницю</option></select></label>
+        <label>Тестова порція, г <input id="command-grams" type="number" min="1" step="0.1" placeholder="Наприклад, 20" value="20" required></label>
+        <button disabled>Запустити ручну видачу</button>
+      </form>
+      <button id="refresh-owner" class="secondary" type="button">Оновити дані</button>
+      <div id="commands" class="list"><p class="hint">Увійдіть, щоб переглянути видачі</p></div>
+    </section>
+  </main>
+  <div id="message" role="alert" hidden></div>
+</body>
+</html>
+
+
+
+
+
+

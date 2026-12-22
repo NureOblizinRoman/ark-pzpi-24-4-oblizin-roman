@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F1F6F7"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:contentDescription="Іконка PetFeeder"
+                android:src="@drawable/petfeeder_icon" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PetFeeder"
+                    android:textColor="#173B46"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Керування годівницею"
+                    android:textColor="#58717A"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/SectionTitle" android:text="Підключення" />
+            <TextView style="@style/SectionDescription"
+                android:text="Вкажіть сервер і ключ власника. Годівницю можна прив’язати через QR-код." />
+            <TextView style="@style/FieldLabel" android:text="Адреса сервера" />
+            <EditText android:id="@+id/serverUrl" style="@style/FormField"
+                android:hint="http://10.0.2.2:8000" android:inputType="textUri" />
+            <TextView style="@style/FieldLabel" android:text="Ключ власника" />
+            <EditText android:id="@+id/apiKey" style="@style/FormField"
+                android:hint="Вставте ключ після реєстрації" android:inputType="textPassword" />
+            <TextView style="@style/FieldLabel" android:text="ID годівниці" />
+            <EditText android:id="@+id/feederId" style="@style/FormField"
+                android:hint="Наприклад, 1" android:inputType="number" />
+            <Button android:id="@+id/scanQr" style="@style/PrimaryButton"
+                android:text="Сканувати QR-код" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/SectionTitle" android:text="Керування годуванням" />
+            <TextView style="@style/SectionDescription"
+                android:text="Створіть команду видачі або виконайте локальне тарування поруч із пристроєм." />
+            <TextView style="@style/FieldLabel" android:text="Порція, г" />
+            <EditText android:id="@+id/portionGrams" style="@style/FormField"
+                android:hint="Наприклад, 20" android:inputType="numberDecimal"
+                android:text="20" />
+            <Button android:id="@+id/manualFeed" style="@style/PrimaryButton"
+                android:text="Створити ручну видачу" />
+            <Button android:id="@+id/tare" style="@style/SecondaryButton"
+                android:text="Тарувати через BLE" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/SectionTitle" android:text="Обслуговування та події" />
+            <TextView style="@style/SectionDescription"
+                android:text="Додайте фото поповнення або перегляньте останню подію годівниці." />
+            <Button android:id="@+id/addPhoto" style="@style/SecondaryButton"
+                android:text="Додати фото поповнення" />
+            <Button android:id="@+id/refresh" style="@style/SecondaryButton"
+                android:text="Оновити стан і події" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/status_background"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <TextView style="@style/SectionTitle" android:text="Поточний стан" />
+            <TextView android:id="@+id/statusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Налаштуйте сервер і ключ власника"
+                android:textColor="#365660"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
